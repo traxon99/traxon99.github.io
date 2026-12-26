@@ -2,7 +2,6 @@
   --color-bg: rgb(11, 3, 34);
   --color-accent: rgb(60, 179, 113);
   --color-link: rgb(146, 146, 255);
-  --color-muted: rgb(86, 81, 99);
   --color-text: white;
   --color-text-2: #c9c5d6;  /* secondary text, 11:1 on the background */
   --color-dim: #9a95ab;     /* labels and punctuation, 6.9:1 */
@@ -15,72 +14,62 @@
   padding: 0;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Terminal (TUI) look on every screen size: square boxes, bracket buttons,
+   dashed rules. The phone block at the end only tightens sizes and spacing. */
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
   line-height: 1.7;
-  padding: 40px 20px;
-  max-width: 760px;
+  padding: 48px 24px 56px;
+  max-width: 820px;
   margin: 0 auto;
 }
 
-h1, h2, h3 {
-  color: var(--color-accent);
-}
-
-b {
+h1, h2, h3, b {
   color: var(--color-accent);
 }
 
 a {
   color: var(--color-link);
   text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 a:hover {
-  opacity: 0.5;
+  opacity: 0.7;
+}
+
+/* tap/click feedback: links flash solid green, like a terminal cursor */
+.btn:active, .contact .row:active, .top-nav a:active {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  opacity: 1;
 }
 
 /* ── Header ─────────────────────────────────────────── */
 
-header {
-  margin-bottom: 48px;
+.styledTitle {
+  padding: 0;
 }
 
-header h1 a {
-  color: inherit;
-  text-decoration: none;
+.box h1 {
+  font-size: 36px;
+  line-height: 1.2;
 }
-
-header h1 a:hover {
-  opacity: 0.7;
-}
-
-nav {
-  margin-top: 14px;
-}
-
-nav a {
-  color: var(--color-link);
-  text-decoration: none;
-  margin-right: 20px;
-  font-size: 0.9rem;
-}
-
-nav a:hover {
-  opacity: 0.5;
-}
-
-/* ── Blinking cursor title ───────────────────────────── */
 
 .box h1::after {
   content: "";
-  width: 15px;
-  height: 30px;
+  width: 17px;
+  height: 34px;
   background: var(--color-accent);
   display: inline-block;
-  transform: translate(4px, 4px);
+  transform: translate(6px, 5px);
   animation: cursor-blink 1s steps(2) infinite;
 }
 
@@ -88,41 +77,10 @@ nav a:hover {
   0% { opacity: 0; }
 }
 
-.styledTitle {
-  padding: 10px 0;
-}
-
-/* ── Intro ───────────────────────────────────────────── */
-
-.intro_part {
-  display: flex;
-  align-items: flex-start;
-  gap: 28px;
-  margin-top: 14px;
-}
-
-.intro_text {
-  flex: 1;
-  min-width: 0;
-}
-
-.headshot {
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-  border: 3px solid var(--color-accent);
-  flex-shrink: 0;
-}
-
-.personal_statement {
-  padding: 10px 0;
-}
-
 .role {
   color: var(--color-text-2);
-  font-size: 0.9rem;
+  font-size: 15px;
+  margin-top: 6px;
 }
 
 .role::before {
@@ -130,11 +88,86 @@ nav a:hover {
   color: var(--color-accent);
 }
 
+/* nav: a row of terminal-style buttons under the name */
+.top-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.top-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  border: 1px solid var(--color-line);
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--color-text-2);
+}
+
+.top-nav a:hover {
+  opacity: 1;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.top-nav a.on {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
+/* terminal-style icons: square caps, sharp corners, on a pixel grid
+   (size and stroke are also set on the <svg> tags, in case CSS is stale) */
+.top-nav svg {
+  display: block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  shape-rendering: crispEdges;
+}
+
+/* ── Intro ───────────────────────────────────────────── */
+
+.intro_part {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.headshot {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid var(--color-accent);
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.intro_text {
+  flex: 1;
+  min-width: 0;
+}
+
+.personal_statement {
+  color: var(--color-text-2);
+}
+
 .button_holder {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 10px 0;
+  margin-top: 18px;
 }
 
 .btn {
@@ -142,11 +175,10 @@ nav a:hover {
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 0 20px;
-  border: 2px solid var(--color-accent);
+  padding: 0 24px;
+  border: 1px solid var(--color-accent);
   font-weight: bold;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
+  font-size: 15px;
 }
 
 .btn-primary {
@@ -158,100 +190,148 @@ nav a:hover {
   color: var(--color-accent);
 }
 
-.btn:hover {
-  opacity: 0.8;
-}
+/* ── Sections: a box with its title cut into the top border ── */
 
-/* ── Sections ───────────────────────────────────────── */
-
-/* On desktop a panel is a plain section with a "title:" heading; on phones it
-   becomes a terminal-style box (see the media query at the end). */
 .panel {
-  margin-bottom: 32px;
+  position: relative;
+  border: 1px solid var(--color-line);
+  padding: 24px 20px 18px;
+  margin-top: 44px;
 }
 
 .panel > h2 {
-  margin-bottom: 8px;
+  position: absolute;
+  top: -0.85em;
+  left: 14px;
+  padding: 0 8px;
+  background: var(--color-bg);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.panel > h2::before {
+  content: "[ ";
+  color: var(--color-dim);
 }
 
 .panel > h2::after {
-  content: ":";
+  content: " ]";
+  color: var(--color-dim);
+}
+
+.brief p {
+  color: var(--color-text-2);
 }
 
 .sign {
-  margin-top: 1.7em;
+  margin-top: 10px;
 }
 
-/* ── Skills ─────────────────────────────────────────── */
+/* ── Skills: two columns of "> " entries ─────────────── */
 
 .skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+}
+
+.skill h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.skill h3::before {
+  content: "> ";
+  color: var(--color-dim);
+}
+
+.skill h3 i, .interest h3 i, .contact .row i {
+  display: none;
+}
+
+.skill p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-2);
+}
+
+/* ── Interests: [x] checklist ────────────────────────── */
+
+.interests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 28px;
+}
+
+.interest h3 {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 32px;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-.skill {
-  width: 200px;
-  padding: 10px;
+.interest h3::before {
+  content: "[x]";
+  color: var(--color-dim);
+  font-weight: normal;
 }
 
-/* ── Interests ───────────────────────────────────────── */
+/* ── Contact: boxed list ─────────────────────────────── */
 
-.interest {
-  display: inline-flex;
-  width: 250px;
-  padding: 8px 0;
+.contact {
+  padding: 12px 0 4px;
 }
-
-/* ── Contact ─────────────────────────────────────────── */
 
 .contact .row {
-  display: block;
-  line-height: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 20px;
+  line-height: 1.4;
 }
 
-.contact .row i {
-  color: var(--color-text);
-  margin-right: 4px;
+.contact .row + .row {
+  border-top: 1px dashed var(--color-line);
 }
 
 .contact .label {
-  color: var(--color-text);
+  width: 10ch;
+  flex-shrink: 0;
+  color: var(--color-accent);
+  font-weight: bold;
 }
 
-.contact .label::after {
-  content: ": ";
+.contact .value {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-link);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .contact .go {
-  display: none;
+  color: var(--color-dim);
 }
 
-/* ── Nav icons and phone-only links (shown in the phone layout) ── */
-
-.top-nav svg,
-.top-nav .phone-only {
-  display: none;
+.contact .row:hover {
+  opacity: 1;
+  background: rgb(60 179 113 / 0.08);
 }
 
 /* ── Footer ──────────────────────────────────────────── */
 
 footer {
-  margin-top: 60px;
-  padding-top: 20px;
-  border-top: 1px solid var(--color-muted);
-  color: var(--color-muted);
+  margin-top: 44px;
+  text-align: center;
+  color: var(--color-dim);
   font-size: 0.8rem;
 }
 
 footer a {
-  color: var(--color-muted);
-  text-decoration: none;
-}
-
-footer a:hover {
-  opacity: 0.5;
+  color: var(--color-dim);
 }
 
 /* ── Lidar race car decoration ───────────────────────── */
@@ -264,16 +344,18 @@ footer a:hover {
   z-index: -1; /* behind page content, above the background */
 }
 
-/* ── Phones: terminal (TUI) layout ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .box h1::after {
+    animation: none;
+  }
+}
+
+/* ── Phones: same look, tighter ──────────────────────── */
 
 @media (max-width: 700px) {
   /* the track runs under the text, so keep it fainter */
   .edge-lidar {
     opacity: 0.45;
-  }
-
-  html {
-    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -282,34 +364,14 @@ footer a:hover {
     padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
   }
 
-  a {
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  /* tap feedback: links flash solid green, like a terminal cursor */
-  .btn:active, .contact .row:active, .top-nav a:active {
-    background: var(--color-accent);
-    color: var(--color-bg);
-    opacity: 1;
-  }
-
-  header {
-    margin-bottom: 0;
-  }
-
-  .styledTitle {
-    padding: 0;
-  }
-
   .box h1 {
     font-size: 28px;
-    line-height: 1.2;
   }
 
   .box h1::after {
     width: 13px;
     height: 26px;
+    transform: translate(4px, 4px);
   }
 
   .role {
@@ -317,7 +379,20 @@ footer a:hover {
     margin-top: 4px;
   }
 
+  .top-nav {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .top-nav a {
+    flex-direction: column;
+    gap: 4px;
+    min-height: 56px;
+    font-size: 12px;
+  }
+
   .intro_part {
+    flex-wrap: wrap;
     gap: 14px;
     margin-top: 18px;
   }
@@ -325,20 +400,7 @@ footer a:hover {
   .headshot {
     width: 84px;
     height: 84px;
-    border-radius: 0;
-    border: 1px solid var(--color-accent);
     padding: 3px;
-  }
-
-  .personal_statement {
-    padding: 0;
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--color-text-2);
-  }
-
-  .intro_part {
-    flex-wrap: wrap;
   }
 
   .intro_text {
@@ -348,6 +410,8 @@ footer a:hover {
   .personal_statement {
     flex: 1;
     min-width: 0;
+    font-size: 14px;
+    line-height: 1.55;
   }
 
   .button_holder {
@@ -355,46 +419,23 @@ footer a:hover {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     width: 100%;
-    padding: 4px 0 0;
+    margin-top: 4px;
   }
 
   .btn {
     padding: 0 8px;
-    border-width: 1px;
     font-size: 14px;
   }
 
-  /* each section is a box with its title cut into the top border */
   .panel {
-    position: relative;
-    border: 1px solid var(--color-line);
     padding: 18px 12px 12px;
-    margin: 34px 0 0;
+    margin-top: 34px;
   }
 
   .panel > h2 {
-    position: absolute;
-    top: -0.85em;
     left: 10px;
-    margin: 0;
     padding: 0 6px;
-    background: var(--color-bg);
     font-size: 15px;
-    line-height: 1.6;
-  }
-
-  .panel > h2::before {
-    content: "[ ";
-    color: var(--color-dim);
-  }
-
-  .panel > h2::after {
-    content: " ]";
-    color: var(--color-dim);
-  }
-
-  .brief p {
-    color: var(--color-text-2);
   }
 
   .sign {
@@ -403,12 +444,6 @@ footer a:hover {
 
   .skills {
     display: block;
-    margin: 0;
-  }
-
-  .skill {
-    width: auto;
-    padding: 0;
   }
 
   .skill + .skill {
@@ -419,48 +454,21 @@ footer a:hover {
 
   .skill h3 {
     font-size: 15px;
-    line-height: 1.4;
     margin-bottom: 2px;
   }
 
-  .skill h3::before {
-    content: "> ";
-    color: var(--color-dim);
-  }
-
-  .skill h3 i, .interest h3 i {
-    display: none;
-  }
-
   .skill p {
-    font-size: 14px;
     line-height: 1.55;
-    color: var(--color-text-2);
   }
 
   .interests {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
     gap: 8px 12px;
   }
 
-  .interest {
-    display: block;
-    width: auto;
-    padding: 0;
-  }
-
   .interest h3 {
-    display: flex;
     gap: 6px;
     font-size: 13px;
     line-height: 1.4;
-  }
-
-  .interest h3::before {
-    content: "[x]";
-    color: var(--color-dim);
-    font-weight: normal;
   }
 
   .contact {
@@ -468,103 +476,21 @@ footer a:hover {
   }
 
   .contact .row {
-    display: flex;
-    align-items: center;
     gap: 10px;
     min-height: 48px;
     padding: 0 12px;
-    line-height: 1.4;
-  }
-
-  .contact .row + .row {
-    border-top: 1px dashed var(--color-line);
-  }
-
-  .contact .row i {
-    display: none;
   }
 
   .contact .label {
     width: 9ch;
-    flex-shrink: 0;
-    color: var(--color-accent);
-    font-weight: bold;
     font-size: 14px;
   }
 
-  .contact .label::after {
-    content: none;
-  }
-
   .contact .value {
-    flex: 1;
-    min-width: 0;
     font-size: 13px;
-    color: var(--color-link);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .contact .go {
-    display: inline;
-    color: var(--color-dim);
   }
 
   footer {
     margin-top: 36px;
-    text-align: center;
-    color: var(--color-dim);
-    border-top: 0;
-  }
-
-  footer a {
-    color: var(--color-dim);
-  }
-
-  /* nav becomes a row of terminal-style buttons under the name */
-  .top-nav {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 14px;
-  }
-
-  .top-nav a,
-  .top-nav .phone-only {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    min-height: 56px;
-    margin: 0;
-    border: 1px solid var(--color-line);
-    font-size: 12px;
-    line-height: 1.2;
-    color: var(--color-text-2);
-  }
-
-  .top-nav a.on {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-    font-weight: bold;
-  }
-
-  /* terminal-style icons: square caps, sharp corners, on a pixel grid */
-  .top-nav svg {
-    display: block;
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: square;
-    stroke-linejoin: miter;
-    shape-rendering: crispEdges;
-  }
-
-  .top-nav a:hover {
-    opacity: 1;
   }
 }
