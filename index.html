@@ -4,7 +4,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0322">
   <script src="https://kit.fontawesome.com/cd678d71f7.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <link rel="stylesheet" type="text/css" href="styles.css">
@@ -22,7 +23,8 @@
         </h1>
       </span>
     </div>
-    <nav>
+    <p class="role">Software Engineer · Vixxo · Scottsdale, AZ</p>
+    <nav class="top-nav">
       <a href="https://jacksonyanek.com">home</a>
       <a href="https://blog.jacksonyanek.com">blog</a>
       <a href="https://github.com/traxon99" target="_blank" rel="noopener">github</a>
@@ -31,16 +33,12 @@
       <img src="images/me.jpg" alt="Jackson Yanek" class="headshot">
       <div class="intro_text">
         <div class="personal_statement">
-          <p>A <b>Software Engineer</b> at Vixxo in Scottsdale, AZ and KU computer science alum interested in
-              <b>embedded systems</b>, <b>autonomous vehicles</b>, <b>machine learning</b>, and <b>software
-              engineering</b></p>
+          <p>KU computer science alum into <b>embedded systems</b>, <b>autonomous vehicles</b>,
+              <b>machine learning</b> and <b>software engineering</b>.</p>
         </div>
         <div class="button_holder">
-          <a href="files/resume/main.pdf">
-            <button type="button" class="resume_button">
-              <i class="fa-solid fa-file-pdf"></i> Download my Resume
-            </button>
-          </a>
+          <a class="btn btn-primary" href="files/resume/main.pdf">[ resume.pdf ]</a>
+          <a class="btn btn-secondary" href="mailto:yanekjackson@gmail.com">[ email me ]</a>
         </div>
       </div>
     </div>
@@ -48,27 +46,22 @@
 
   <main>
 
-    <section class="brief">
-      <h2>a brief:</h2>
-    </section>
-    <section class="brief_desc">
+    <section class="panel brief">
+      <h2>a brief</h2>
       <p>
-        Welcome to my website! I am Jackson, a <b>Software Engineer</b> at
-        Vixxo in Scottsdale, AZ. I graduated from the University of Kansas in
+        Welcome to my website! I graduated from the University of Kansas in
         May 2026 with a B.S. in Computer Science. At KU I was an
         <b>Undergraduate Research Assistant</b> developing autonomous racing
         systems, served as <b>Vice President</b> of the KU F1Tenth Club, and
         worked as an I.T. Technician for the City of Lawrence. Take a look
         around and feel free to reach out!
 
-        <br><br>-<b>Jackson</b>
-
       </p>
+      <p class="sign">-<b>Jackson</b></p>
     </section>
-    <section class="skills_title">
-      <h2>my skills:</h2>
-    </section>
-    <section class="skills">
+    <section class="panel skills_box">
+      <h2>my skills</h2>
+      <div class="skills">
       <div class="skill">
         <h3>
           <i class="devicon-python-plain"></i>
@@ -109,9 +102,10 @@
         </h3>
         <p>I used C for embedded systems work, including a <b>voice-controlled car</b> that classifies commands via a neural network.</p>
       </div>
+      </div>
     </section>
-    <section class="interests">
-      <h2>my interests:</h2>
+    <section class="panel interests">
+      <h2>my interests</h2>
       <div class="interest">
         <h3>
           <i class="fa-solid fa-bolt"></i>
@@ -137,25 +131,38 @@
         </h3>
       </div>
     </section>
-    <div class="styledTitle">
-      <!--place this back in intro_part when I get my headshot-->
-      <span class="box">
-        <h1>
-          contact me
-        </h1>
-      </span>
-    </div>
-    <p class="contact-links">
-      <i class="fa-solid fa-paper-plane"></i> email: <a href="mailto:yanekjackson@gmail.com">yanekjackson@gmail.com</a><br>
-      <i class="fa-brands fa-github"></i> github: <a href="https://github.com/traxon99">traxon99</a><br>
-      <i class="fa-brands fa-linkedin"></i> linkedin: <a href="https://www.linkedin.com/in/jcyanek/">@jcyanek</a><br>
-    </p>
+    <section class="panel contact" id="contact">
+      <h2>contact me</h2>
+      <a class="row" href="mailto:yanekjackson@gmail.com"><i class="fa-solid fa-paper-plane"></i><span class="label">email</span><span class="value">yanekjackson@gmail.com</span><span class="go" aria-hidden="true">-&gt;</span></a>
+      <a class="row" href="https://github.com/traxon99"><i class="fa-brands fa-github"></i><span class="label">github</span><span class="value">traxon99</span><span class="go" aria-hidden="true">-&gt;</span></a>
+      <a class="row" href="https://www.linkedin.com/in/jcyanek/"><i class="fa-brands fa-linkedin"></i><span class="label">linkedin</span><span class="value">@jcyanek</span><span class="go" aria-hidden="true">-&gt;</span></a>
+    </section>
 
   </main>
 
   <footer>
     <p>jackson yanek &mdash; <a href="https://github.com/traxon99" target="_blank" rel="noopener">github</a></p>
   </footer>
+
+  <!-- phone-only bottom nav, styled as a terminal status line -->
+  <nav class="statusbar" aria-label="Site">
+    <a class="tab on" href="https://jacksonyanek.com" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9v12h14V9M10 21v-6h4v6"/></svg>
+      <span><span class="key">1</span>home</span>
+    </a>
+    <a class="tab" href="https://blog.jacksonyanek.com">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 8h18M7 12h4M7 16h8"/></svg>
+      <span><span class="key">2</span>blog</span>
+    </a>
+    <a class="tab" href="https://github.com/traxon99" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4v4H4zM4 17h4v4H4zM16 3h4v4h-4zM6 7v10M18 7v4l-12 4"/></svg>
+      <span><span class="key">3</span>github</span>
+    </a>
+    <a class="tab" href="#contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 5l9 7 9-7"/></svg>
+      <span><span class="key">4</span>contact</span>
+    </a>
+  </nav>
 
   <script src="lidar.js" defer></script>
 

@@ -4,6 +4,9 @@
   --color-link: rgb(146, 146, 255);
   --color-muted: rgb(86, 81, 99);
   --color-text: white;
+  --color-text-2: #c9c5d6;  /* secondary text, 11:1 on the background */
+  --color-dim: #9a95ab;     /* labels and punctuation, 6.9:1 */
+  --color-line: #4a4466;    /* box borders and rules */
 }
 
 * {
@@ -117,40 +120,69 @@ nav a:hover {
   padding: 10px 0;
 }
 
+.role {
+  color: var(--color-text-2);
+  font-size: 0.9rem;
+}
+
+.role::before {
+  content: "$ ";
+  color: var(--color-accent);
+}
+
 .button_holder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   padding: 10px 0;
 }
 
-button.resume_button {
-  color: var(--color-text);
-  font-family: inherit;
-  font-size: medium;
-  background-color: var(--color-bg);
-  padding: 14px 40px;
-  border-radius: 4px;
-  border: 5px solid var(--color-accent);
-  cursor: pointer;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 2px solid var(--color-accent);
+  font-weight: bold;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-button.resume_button:hover {
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.btn-secondary {
+  color: var(--color-accent);
+}
+
+.btn:hover {
   opacity: 0.8;
 }
 
-/* ── Brief / About ───────────────────────────────────── */
+/* ── Sections ───────────────────────────────────────── */
 
-.brief {
-  margin-bottom: 8px;
-}
-
-.brief_desc {
+/* On desktop a panel is a plain section with a "title:" heading; on phones it
+   becomes a terminal-style box (see the media query at the end). */
+.panel {
   margin-bottom: 32px;
 }
 
-/* ── Skills ─────────────────────────────────────────── */
-
-.skills_title {
+.panel > h2 {
   margin-bottom: 8px;
 }
+
+.panel > h2::after {
+  content: ":";
+}
+
+.sign {
+  margin-top: 1.7em;
+}
+
+/* ── Skills ─────────────────────────────────────────── */
 
 .skills {
   display: flex;
@@ -166,14 +198,6 @@ button.resume_button:hover {
 
 /* ── Interests ───────────────────────────────────────── */
 
-.interests {
-  margin-bottom: 32px;
-}
-
-.interests h2 {
-  margin-bottom: 8px;
-}
-
 .interest {
   display: inline-flex;
   width: 250px;
@@ -182,8 +206,32 @@ button.resume_button:hover {
 
 /* ── Contact ─────────────────────────────────────────── */
 
-.contact-links {
+.contact .row {
+  display: block;
   line-height: 2;
+}
+
+.contact .row i {
+  color: var(--color-text);
+  margin-right: 4px;
+}
+
+.contact .label {
+  color: var(--color-text);
+}
+
+.contact .label::after {
+  content: ": ";
+}
+
+.contact .go {
+  display: none;
+}
+
+/* ── Bottom status-line nav (phones only) ────────────── */
+
+.statusbar {
+  display: none;
 }
 
 /* ── Footer ──────────────────────────────────────────── */
@@ -215,9 +263,325 @@ footer a:hover {
   z-index: -1; /* behind page content, above the background */
 }
 
-/* on phones the track runs under the text, so keep it fainter */
+/* ── Phones: terminal (TUI) layout ───────────────────── */
+
 @media (max-width: 700px) {
+  /* the track runs under the text, so keep it fainter */
   .edge-lidar {
     opacity: 0.45;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: 15px;
+    line-height: 1.6;
+    padding: max(20px, env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));
+  }
+
+  a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* tap feedback: links flash solid green, like a terminal cursor */
+  .btn:active, .contact .row:active, .statusbar .tab:active {
+    background: var(--color-accent);
+    color: var(--color-bg);
+    opacity: 1;
+  }
+
+  header {
+    margin-bottom: 0;
+  }
+
+  .styledTitle {
+    padding: 0;
+  }
+
+  .box h1 {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .box h1::after {
+    width: 13px;
+    height: 26px;
+  }
+
+  .role {
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  .top-nav {
+    display: none; /* replaced by the bottom status line */
+  }
+
+  .intro_part {
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .headshot {
+    width: 84px;
+    height: 84px;
+    border-radius: 0;
+    border: 1px solid var(--color-accent);
+    padding: 3px;
+  }
+
+  .personal_statement {
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--color-text-2);
+  }
+
+  .intro_part {
+    flex-wrap: wrap;
+  }
+
+  .intro_text {
+    display: contents; /* lets the buttons drop below the photo at full width */
+  }
+
+  .personal_statement {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .button_holder {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    padding: 4px 0 0;
+  }
+
+  .btn {
+    padding: 0 8px;
+    border-width: 1px;
+    font-size: 14px;
+  }
+
+  /* each section is a box with its title cut into the top border */
+  .panel {
+    position: relative;
+    border: 1px solid var(--color-line);
+    padding: 18px 12px 12px;
+    margin: 34px 0 0;
+  }
+
+  .panel > h2 {
+    position: absolute;
+    top: -0.85em;
+    left: 10px;
+    margin: 0;
+    padding: 0 6px;
+    background: var(--color-bg);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .panel > h2::before {
+    content: "[ ";
+    color: var(--color-dim);
+  }
+
+  .panel > h2::after {
+    content: " ]";
+    color: var(--color-dim);
+  }
+
+  .brief p {
+    color: var(--color-text-2);
+  }
+
+  .sign {
+    margin-top: 8px;
+  }
+
+  .skills {
+    display: block;
+    margin: 0;
+  }
+
+  .skill {
+    width: auto;
+    padding: 0;
+  }
+
+  .skill + .skill {
+    border-top: 1px dashed var(--color-line);
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .skill h3 {
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 2px;
+  }
+
+  .skill h3::before {
+    content: "> ";
+    color: var(--color-dim);
+  }
+
+  .skill h3 i, .interest h3 i {
+    display: none;
+  }
+
+  .skill p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--color-text-2);
+  }
+
+  .interests {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+  }
+
+  .interest {
+    display: block;
+    width: auto;
+    padding: 0;
+  }
+
+  .interest h3 {
+    display: flex;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .interest h3::before {
+    content: "[x]";
+    color: var(--color-dim);
+    font-weight: normal;
+  }
+
+  .contact {
+    padding: 10px 0 2px;
+  }
+
+  .contact .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 12px;
+    line-height: 1.4;
+  }
+
+  .contact .row + .row {
+    border-top: 1px dashed var(--color-line);
+  }
+
+  .contact .row i {
+    display: none;
+  }
+
+  .contact .label {
+    width: 9ch;
+    flex-shrink: 0;
+    color: var(--color-accent);
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .contact .label::after {
+    content: none;
+  }
+
+  .contact .value {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    color: var(--color-link);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .contact .go {
+    display: inline;
+    color: var(--color-dim);
+  }
+
+  footer {
+    margin-top: 36px;
+    text-align: center;
+    color: var(--color-dim);
+    border-top: 0;
+  }
+
+  footer a {
+    color: var(--color-dim);
+  }
+
+  .statusbar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-accent);
+    padding-bottom: max(6px, min(env(safe-area-inset-bottom), 22px));
+  }
+
+  .statusbar .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 58px;
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--color-text-2);
+  }
+
+  .statusbar .tab + .tab {
+    border-left: 1px solid var(--color-line);
+  }
+
+  /* terminal-style icons: square caps, sharp corners, on a pixel grid */
+  .statusbar svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    shape-rendering: crispEdges;
+  }
+
+  .statusbar .key {
+    color: var(--color-dim);
+    margin-right: 4px;
+  }
+
+  .statusbar .tab.on {
+    background: var(--color-accent);
+    color: var(--color-bg);
+    font-weight: bold;
+  }
+
+  .statusbar .tab.on .key {
+    color: var(--color-bg);
+  }
+
+  .statusbar .tab:hover {
+    opacity: 1;
   }
 }
