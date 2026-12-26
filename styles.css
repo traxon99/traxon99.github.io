@@ -228,9 +228,10 @@ nav a:hover {
   display: none;
 }
 
-/* ── Bottom status-line nav (phones only) ────────────── */
+/* ── Nav icons and phone-only links (shown in the phone layout) ── */
 
-.statusbar {
+.top-nav svg,
+.top-nav .phone-only {
   display: none;
 }
 
@@ -278,7 +279,7 @@ footer a:hover {
   body {
     font-size: 15px;
     line-height: 1.6;
-    padding: max(20px, env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));
+    padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
   }
 
   a {
@@ -287,7 +288,7 @@ footer a:hover {
   }
 
   /* tap feedback: links flash solid green, like a terminal cursor */
-  .btn:active, .contact .row:active, .statusbar .tab:active {
+  .btn:active, .contact .row:active, .top-nav a:active {
     background: var(--color-accent);
     color: var(--color-bg);
     opacity: 1;
@@ -314,10 +315,6 @@ footer a:hover {
   .role {
     font-size: 13px;
     margin-top: 4px;
-  }
-
-  .top-nav {
-    display: none; /* replaced by the bottom status line */
   }
 
   .intro_part {
@@ -525,37 +522,38 @@ footer a:hover {
     color: var(--color-dim);
   }
 
-  .statusbar {
+  /* nav becomes a row of terminal-style buttons under the name */
+  .top-nav {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 20;
-    background: var(--color-bg);
-    border-top: 1px solid var(--color-accent);
-    padding-bottom: max(6px, min(env(safe-area-inset-bottom), 22px));
+    gap: 8px;
+    margin-top: 14px;
   }
 
-  .statusbar .tab {
+  .top-nav a,
+  .top-nav .phone-only {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    min-height: 58px;
+    gap: 4px;
+    min-height: 56px;
+    margin: 0;
+    border: 1px solid var(--color-line);
     font-size: 12px;
     line-height: 1.2;
     color: var(--color-text-2);
   }
 
-  .statusbar .tab + .tab {
-    border-left: 1px solid var(--color-line);
+  .top-nav a.on {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    font-weight: bold;
   }
 
   /* terminal-style icons: square caps, sharp corners, on a pixel grid */
-  .statusbar svg {
+  .top-nav svg {
+    display: block;
     width: 20px;
     height: 20px;
     fill: none;
@@ -566,22 +564,7 @@ footer a:hover {
     shape-rendering: crispEdges;
   }
 
-  .statusbar .key {
-    color: var(--color-dim);
-    margin-right: 4px;
-  }
-
-  .statusbar .tab.on {
-    background: var(--color-accent);
-    color: var(--color-bg);
-    font-weight: bold;
-  }
-
-  .statusbar .tab.on .key {
-    color: var(--color-bg);
-  }
-
-  .statusbar .tab:hover {
+  .top-nav a:hover {
     opacity: 1;
   }
 }

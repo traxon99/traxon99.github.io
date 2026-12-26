@@ -24,10 +24,11 @@
       </span>
     </div>
     <p class="role">Software Engineer · Vixxo · Scottsdale, AZ</p>
-    <nav class="top-nav">
-      <a href="https://jacksonyanek.com">home</a>
-      <a href="https://blog.jacksonyanek.com">blog</a>
-      <a href="https://github.com/traxon99" target="_blank" rel="noopener">github</a>
+    <nav class="top-nav" aria-label="Site">
+      <a class="on" href="https://jacksonyanek.com" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9v12h14V9M10 21v-6h4v6"/></svg><span>home</span></a>
+      <a href="https://blog.jacksonyanek.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 8h18M7 12h4M7 16h8"/></svg><span>blog</span></a>
+      <a href="https://github.com/traxon99" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4v4H4zM4 17h4v4H4zM16 3h4v4h-4zM6 7v10M18 7v4l-12 4"/></svg><span>github</span></a>
+      <a class="phone-only" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 5l9 7 9-7"/></svg><span>contact</span></a>
     </nav>
     <div class="intro_part">
       <img src="images/me.jpg" alt="Jackson Yanek" class="headshot">
@@ -143,26 +144,6 @@
   <footer>
     <p>jackson yanek &mdash; <a href="https://github.com/traxon99" target="_blank" rel="noopener">github</a></p>
   </footer>
-
-  <!-- phone-only bottom nav, styled as a terminal status line -->
-  <nav class="statusbar" aria-label="Site">
-    <a class="tab on" href="https://jacksonyanek.com" aria-current="page">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9v12h14V9M10 21v-6h4v6"/></svg>
-      <span><span class="key">1</span>home</span>
-    </a>
-    <a class="tab" href="https://blog.jacksonyanek.com">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 8h18M7 12h4M7 16h8"/></svg>
-      <span><span class="key">2</span>blog</span>
-    </a>
-    <a class="tab" href="https://github.com/traxon99" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4v4H4zM4 17h4v4H4zM16 3h4v4h-4zM6 7v10M18 7v4l-12 4"/></svg>
-      <span><span class="key">3</span>github</span>
-    </a>
-    <a class="tab" href="#contact">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 5l9 7 9-7"/></svg>
-      <span><span class="key">4</span>contact</span>
-    </a>
-  </nav>
 
   <script src="lidar.js" defer></script>
 
